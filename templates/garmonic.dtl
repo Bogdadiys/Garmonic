@@ -1,0 +1,33 @@
+<html>
+  <head>
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <script type="text/javascript">
+      google.charts.load('current', {'packages':['corechart']});
+      google.charts.setOnLoadCallback(drawChart);
+
+      function drawChart() {
+        var data = google.visualization.arrayToDataTable([
+            ['Garmonic', '{{title}}'],
+            {{data}}
+        ]);
+        var options = {
+          hAxis: {title: 'Garmonic'},
+          vAxis: {minValue: 0, title: '{{vAxis}}'},
+          chartArea : {width:'75%',height:'75%'},
+          title: '{{title}}',
+          curveType: 'function',
+          intervals: { 'style':'line' },
+          legend: { position: 'bottom' }
+        };
+
+        var chart = new google.visualization.LineChart(document.getElementById('curve_chart'));
+
+        chart.draw(data, options);
+      }
+    </script>
+  </head>
+  <body>
+    <div>Graphic: {{graphic}}</div>
+    <div id="curve_chart" style="width: 1750px; height: 800px"></div>
+  </body>
+</html>
