@@ -6,8 +6,9 @@
 
 start(_Type, Args) ->
     garmonic_gui:main(Args),
-    garmonic_sup:start_link().
+    stop([]),
+    ok.
 
 stop(_State) ->
-    autotester_statistic:stop(),
+    halt(),
 	ok.
