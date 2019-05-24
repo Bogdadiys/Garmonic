@@ -5,9 +5,9 @@
 
 %-mode(compile).
 -include_lib("wx/include/wx.hrl").
--define(MENU_EXIT, 101).
--define(MENU_TUTORIAL, 102).
--define(MENU_ABOUT, 103).
+-define(MENU_EXIT, -2008).
+-define(MENU_TUTORIAL, -2009).
+-define(MENU_ABOUT, -2010).
 
 main(_Args) ->
   Wx = wx:new(),
@@ -66,11 +66,11 @@ onMenuSelected(Event,_) ->
       wx_misc:launchDefaultBrowser("http://eax.me/wxerlang/");
     #wx{ id = ?MENU_ABOUT, userData = Frame } ->
       Dialog = wxMessageDialog:new(Frame,
-        "wxErlang example\n"
-        "(c) Alex Alexeev 2012\n"
-        "http://eax.me",
+        "Garmonic\n"
+        "(c) Kalyta Bogdan 2019\n"
+        "",
         [
-          { caption, "wxErlang example" },
+          { caption, "Garmonic about" },
           { style, ?wxOK bor ?wxICON_INFORMATION }
         ]),
       wxDialog:showModal(Dialog),

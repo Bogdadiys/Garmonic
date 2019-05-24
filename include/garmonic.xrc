@@ -8,6 +8,28 @@
         <size>400, 300</size>
         <style>wxDEFAULT_FRAME_STYLE</style>
         <title>Garmonic</title>
+        <object class="wxMenuBar" name="MainMenuBar">
+            <object class="wxMenu" name="FileMenuItem">
+                <label>File</label>
+                <object class="wxMenuItem" name="ExitMenuItem">
+                    <label>Exit</label>
+                </object>
+            </object>
+            <object class="wxMenu" name="HelpMenuItem">
+                <label>Help</label>
+                <object class="wxMenuItem" name="TutorialMenuItem">
+                    <label>Tutorial</label>
+                </object>
+                <object class="wxMenuItem" name="AboutMenuItem">
+                    <label>About...</label>
+                </object>
+            </object>
+        </object>
+        <object class="wxBoxSizer">
+            <orient>wxVERTICAL</orient>
+            <object class="sizeritem">
+                <option>1</option>
+                <flag>wxALIGN_CENTER|wxEXPAND</flag>
         <object class="wxGridSizer">
             <cols>2</cols>
             <hgap>0</hgap>
@@ -109,6 +131,9 @@
                     <value>1000</value>
                 </object>
             </object>
+            
+        </object>
+        </object>
             <object class="sizeritem">
                 <flag>wxALIGN_CENTER</flag>
                 <object class="wxButton" name="button_calculate">
