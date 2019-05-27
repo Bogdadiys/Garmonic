@@ -1,5 +1,15 @@
-<html>
-  <head>
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+	<title>Garmonic</title>
+	<meta charset="utf-8">
+	<meta name="author" content="Kalyta Bogdan">
+	<meta name="description" content="Garmonic"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+	<link rel="stylesheet" type="text/css" href="css/reset.css">
+	<link rel="stylesheet" type="text/css" href="css/main.css">
+    <script type="text/javascript" src="js/jquery.js"></script>
+    <script type="text/javascript" src="js/main.js"></script>
     <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
     <script type="text/javascript">
       google.charts.load('current', {'packages':['corechart']});
@@ -25,9 +35,46 @@
         chart.draw(data, options);
       }
     </script>
-  </head>
-  <body>
-    <div>Graphic: {{graphic}}</div>
+</head>
+<body>
+
+	<header>
+		<div class="logo">
+			<a href="home.html"><h1>Garmonic</h1></a>
+		</div><!-- end logo -->
+
+		<div id="menu_icon"></div>
+		<nav>
+			<ul>
+				<li><a href="home.html">Home</a></li>
+				<li><a href="Pad.html">Pad</a></li>
+				<li><a href="Pt.html">Pt</a></li>
+				<li><a href="Pbk.html">Pbk</a></li>
+				<li><a href="Pair.html">Pair</a></li>
+				<li><a href="Pcable.html">Pcable</a></li>
+			</ul>
+		</nav><!-- end navigation menu -->
+
+		<div class="footer clearfix">
+			<ul class="social clearfix">
+				<li><a href="https://www.facebook.com/profile.php?id=100006834036268" class="fb" data-title="Facebook"></a></li>
+				<li><a href="#" class="google" data-title="Google +"></a></li>
+				<li><a href="https://web.telegram.org/#/im?p=@Bogdadiys" class="telegram" data-title="Telegram"></a></li>
+				<li><a href="https://twitter.com/Bogdadiys" class="twitter" data-title="Twitter"></a></li>
+				<!--<li><a href="#" class="dribble" data-title="Dribble"></a></li>
+				<li><a href="#" class="rss" data-title="RSS"></a></li>-->
+			</ul><!-- end social -->
+
+			<div class="rights">
+				<p>Copyright © 2019 Kalyta Bogdan.</p>
+			</div><!-- end rights -->
+		</div ><!-- end footer -->
+	</header><!-- end header -->
+
+	<section class="main clearfix">
     <div id="curve_chart" style="width: 1750px; height: 800px"></div>
-  </body>
+	</section><!-- end main -->
+	
+</body>
 </html>
+

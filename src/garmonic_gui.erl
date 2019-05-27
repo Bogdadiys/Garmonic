@@ -6,7 +6,7 @@
 %-mode(compile).
 -include_lib("wx/include/wx.hrl").
 -define(MENU_EXIT, -2008).
--define(MENU_TUTORIAL, -2009).
+-define(MENU_SITE, -2009).
 -define(MENU_ABOUT, -2010).
 
 main(_Args) ->
@@ -62,12 +62,13 @@ onMenuSelected(Event,_) ->
   case Event of
     #wx{ id = ?MENU_EXIT, userData = Frame } ->
       wxFrame:close(Frame);
-    #wx{ id = ?MENU_TUTORIAL } ->
-      wx_misc:launchDefaultBrowser("http://eax.me/wxerlang/");
+    #wx{ id = ?MENU_SITE } ->
+      {ok, CurrentDirectory} = file:get_cwd(),
+      wx_misc:launchDefaultBrowser(CurrentDirectory ++ "/include/home.html");
     #wx{ id = ?MENU_ABOUT, userData = Frame } ->
       Dialog = wxMessageDialog:new(Frame,
         "Garmonic\n"
-        "(c) Kalyta Bogdan 2019\n"
+        "Copyright © 2019 Kalyta Bogdan.\n"
         "",
         [
           { caption, "Garmonic about" },
@@ -88,12 +89,9 @@ onButtonCalculateClicked(#wx{ userData = { _Frame, {TextSc, TextSnp, TextSnt, Te
     Lcable = list_to_integer(wxTextCtrl:getValue(TextLcable)),
     Pnom = list_to_integer(wxTextCtrl:getValue(TextPnom)),
     Qnom = list_to_integer(wxTextCtrl:getValue(TextQnom)),
-    garmonic:calculate(Sc, Snp, Fair, Fcable, Lcable, Snt, Pnom, Qnom).
-  %Dialog = wxFileDialog:new(Frame),
-  %wxDialog:showModal(Dialog),
-  %FilePath = wxFileDialog:getPath(Dialog),
-  %wxFileDialog:destroy(Dialog),
-  %wxTextCtrl:setValue(InfileTextCtrl, FilePath).
+    garmonic:calculate(Sc, Snp, Fair, Fcable, Lcable, Snt, Pnom, Qnom),
+    {ok, CurrentDirectory} = file:get_cwd(),
+    wx_misc:launchDefaultBrowser(CurrentDirectory ++ "/include/home.html").
 
 eventLoop(Frame) ->
   receive

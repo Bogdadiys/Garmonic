@@ -18,10 +18,10 @@
             <object class="wxMenu" name="HelpMenuItem">
                 <label>Help</label>
                 <object class="wxMenuItem" name="TutorialMenuItem">
-                    <label>Tutorial</label>
+                    <label>HomePage</label>
                 </object>
                 <object class="wxMenuItem" name="AboutMenuItem">
-                    <label>About...</label>
+                    <label>About..</label>
                 </object>
             </object>
         </object>
@@ -138,7 +138,7 @@
                 <flag>wxALIGN_CENTER</flag>
                 <object class="wxButton" name="button_calculate">
                     <label>Calculate</label>
-                    <size>200, 30</size>
+                    <size>300, 30</size>
                 </object>
             </object>
         </object>

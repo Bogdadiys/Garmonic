@@ -13,75 +13,59 @@ start() ->
 calculate(Sc, Snp, Fair, Fcable, Lcable, Snt, Pnom, Qnom) ->
     I = i(Snp),
     Rair = r_air(Fair),
-    %erlang:display(Rair),
     Rcable = r_cable({Fcable, Lcable}),
-    %erlang:display(Rcable),
     %Rtr = r_tr(),
-    %erlang:display(Rtr),
     {U, _Xc} = u(I, Sc),
-    %erlang:display(U),
-    %erlang:display(Xc),
     Pad = p_ad(U, Pnom),
-    %erlang:display(Pad),
     Pt = p_t(U, Snt),
-    %erlang:display(Pt),
     Pbk = p_bk(U, Qnom),
-    %erlang:display(Pbk),
     Pair = p_lep(I, r_tr(Rair)),
     Pcable = p_lep(I, r_tr(Rcable)),
-    %erlang:display(Pair),
-    %erlang:display(Pcable),
-    %% TODO make graphics
     ListPad = lists:zip(lists:seq(1,40), Pad),
     BinPad = list_to_binary(io_lib:format("~p", [[[X, Y] || {X,Y} <- ListPad]])),
     DataPad = #{
         data => binary:part(BinPad, 1, byte_size(BinPad)-2),
         title => <<"Pad">>,
-        vAxis => <<"Xc">>,
-        graphic => <<"Garmonics">>
+        vAxis => <<"Xc">>
     },
     {ok, ContentPad} = garmonic_dtl:render(DataPad),
-    file:write_file(<<"Pad.html">>, iolist_to_binary(ContentPad)),
+    file:write_file(<<"include/Pad.html">>, iolist_to_binary(ContentPad)),
     ListPt = lists:zip(lists:seq(1,40), Pt),
     BinPt = list_to_binary(io_lib:format("~p", [[[X, Y] || {X,Y} <- ListPt]])),
     DataPt = #{
         data => binary:part(BinPt, 1, byte_size(BinPt)-2),
         title => <<"Pt">>,
-        vAxis => <<"Xc">>,
-        graphic => <<"Garmonics">>
+        vAxis => <<"Xc">>
     },
     {ok, ContentPt} = garmonic_dtl:render(DataPt),
-    file:write_file(<<"Pt.html">>, iolist_to_binary(ContentPt)),
+    file:write_file(<<"include/Pt.html">>, iolist_to_binary(ContentPt)),
     ListPbk = lists:zip(lists:seq(1,40), Pbk),
     BinPbk = list_to_binary(io_lib:format("~p", [[[X, Y] || {X,Y} <- ListPbk]])),
     DataPbk = #{
         data => binary:part(BinPbk, 1, byte_size(BinPbk)-2),
         title => <<"Pbk">>,
-        vAxis => <<"Xc">>,
-        graphic => <<"Garmonics">>
+        vAxis => <<"Xc">>
     },
     {ok, ContentPbk} = garmonic_dtl:render(DataPbk),
-    file:write_file(<<"Pbk.html">>, iolist_to_binary(ContentPbk)),
+    file:write_file(<<"include/Pbk.html">>, iolist_to_binary(ContentPbk)),
     ListPair = lists:zip(lists:seq(1,40), Pair),
     BinPair = list_to_binary(io_lib:format("~p", [[[X, Y] || {X,Y} <- ListPair]])),
     DataPair = #{
         data => binary:part(BinPair, 1, byte_size(BinPair)-2),
         title => <<"Pair">>,
-        vAxis => <<"I">>,
-        graphic => <<"Garmonics">>
+        vAxis => <<"I">>
     },
     {ok, ContentPair} = garmonic_dtl:render(DataPair),
-    file:write_file(<<"Pair.html">>, iolist_to_binary(ContentPair)),
+    file:write_file(<<"include/Pair.html">>, iolist_to_binary(ContentPair)),
     ListPcable = lists:zip(lists:seq(1,40), Pcable),
     BinPcable = list_to_binary(io_lib:format("~p", [[[X, Y] || {X,Y} <- ListPcable]])),
     DataPcable = #{
         data => binary:part(BinPcable, 1, byte_size(BinPcable)-2),
         title => <<"Pcable">>,
-        vAxis => <<"I">>,
-        graphic => <<"Garmonics">>
+        vAxis => <<"I">>
     },
     {ok, ContentPcable} = garmonic_dtl:render(DataPcable),
-    file:write_file(<<"Pcable.html">>, iolist_to_binary(ContentPcable)),
+    file:write_file(<<"include/Pcable.html">>, iolist_to_binary(ContentPcable)),
     ok.
 
 %make_list(Garmonic, Pad, Pt, Pbk, Pair, Pcable) ->
