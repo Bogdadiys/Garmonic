@@ -3,7 +3,6 @@
 -module(garmonic_gui).
 -export([main/1]).
 
-%-mode(compile).
 -include_lib("wx/include/wx.hrl").
 -define(MENU_EXIT, -2008).
 -define(MENU_SITE, -2009).
@@ -63,8 +62,7 @@ onMenuSelected(Event,_) ->
     #wx{ id = ?MENU_EXIT, userData = Frame } ->
       wxFrame:close(Frame);
     #wx{ id = ?MENU_SITE } ->
-      {ok, CurrentDirectory} = file:get_cwd(),
-      wx_misc:launchDefaultBrowser(CurrentDirectory ++ "/include/home.html");
+      open_browser();
     #wx{ id = ?MENU_ABOUT, userData = Frame } ->
       Dialog = wxMessageDialog:new(Frame,
         "Garmonic\n"
@@ -90,14 +88,19 @@ onButtonCalculateClicked(#wx{ userData = { _Frame, {TextSc, TextSnp, TextSnt, Te
     Pnom = list_to_integer(wxTextCtrl:getValue(TextPnom)),
     Qnom = list_to_integer(wxTextCtrl:getValue(TextQnom)),
     garmonic:calculate(Sc, Snp, Fair, Fcable, Lcable, Snt, Pnom, Qnom),
-    {ok, CurrentDirectory} = file:get_cwd(),
-    wx_misc:launchDefaultBrowser(CurrentDirectory ++ "/include/home.html").
+    open_browser().
 
 eventLoop(Frame) ->
   receive
     #wx{ event = #wxClose{} } ->
-      ok;
+        application:stop(garmonic),
+        ok;
     Event ->
       io:format("eventLoop: ~p~n", [Event]),
       eventLoop(Frame)
   end.
+
+open_browser() ->
+    {ok, CurrentDirectory} = file:get_cwd(),
+    wx_misc:launchDefaultBrowser(CurrentDirectory ++ "/include/home.html"),
+    ok.

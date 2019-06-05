@@ -5,10 +5,8 @@
 -export([stop/1]).
 
 start(_Type, Args) ->
-    garmonic_gui:main(Args),
-    stop([]),
-    ok.
+    garmonic_sup:start_link(Args).
 
 stop(_State) ->
     halt(),
-	ok.
+    ok.
