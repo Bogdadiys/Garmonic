@@ -25,14 +25,6 @@ calculate(Sc, Snp, Fair, Fcable, Lcable, Snt, Pnom, Qnom) ->
     spawn(?MODULE, p_lep, [I, r_tr(Rcable), cable]),
     ok.
 
-%make_list(Garmonic, Pad, Pt, Pbk, Pair, Pcable) ->
-%    make_list(Garmonic, Pad, Pt, Pbk, Pair, Pcable, []).
-%make_list([],_,_,_,_,_,Res) ->
-%    lists:reverse(Res);
-%make_list([Garmonic | GarmTail], [Pad | PadTail], [Pt | PtTail], [Pbk | PbkTail], [Pair | PairTail], [Pcable | PcableTail], Res) ->
-%    List = [Garmonic, Pad, Pt, Pbk, Pair, Pcable],
-%    make_list(GarmTail, PadTail, PtTail, PbkTail, PairTail, PcableTail, [List | Res]).
-
 i(Snp) ->
     i(40, Snp, []).
 i(0, _, Res) ->

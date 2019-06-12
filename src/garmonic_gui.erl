@@ -4,9 +4,6 @@
 -export([main/1]).
 
 -include_lib("wx/include/wx.hrl").
--define(MENU_EXIT, -2008).
--define(MENU_SITE, -2009).
--define(MENU_ABOUT, -2010).
 
 main(_Args) ->
   Wx = wx:new(),
@@ -58,12 +55,15 @@ initCallbacks(Frame) ->
   ok.
 
 onMenuSelected(Event,_) ->
+    ExitId = wxXmlResource:getXRCID("ExitMenuItem"),
+    HomePageId = wxXmlResource:getXRCID("HomeMenuItem"),
+    AboutId = wxXmlResource:getXRCID("AboutMenuItem"),
   case Event of
-    #wx{ id = ?MENU_EXIT, userData = Frame } ->
+    #wx{ id = ExitId, userData = Frame } ->
       wxFrame:close(Frame);
-    #wx{ id = ?MENU_SITE } ->
+    #wx{ id = HomePageId } ->
       open_browser();
-    #wx{ id = ?MENU_ABOUT, userData = Frame } ->
+    #wx{ id = AboutId, userData = Frame } ->
       Dialog = wxMessageDialog:new(Frame,
         "Garmonic\n"
         "Copyright © 2019 Kalyta Bogdan.\n"
